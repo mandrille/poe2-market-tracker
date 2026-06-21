@@ -1,0 +1,13 @@
+# Render Blueprint — lets Render auto-configure the service from this repo.
+# Deploy: https://dashboard.render.com → New → Blueprint → pick this repo.
+services:
+  - type: web
+    name: poe2-market-tracker
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/status
+    autoDeploy: true   # redeploys automatically whenever you push to main
+    envVars:
+      - key: POE2_LEAGUE
+        value: Runes of Aldur
