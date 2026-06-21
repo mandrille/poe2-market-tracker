@@ -373,3 +373,40 @@ body {
 .fib-value { color: var(--text); }
 .fib-level.current-zone { border-color: var(--accent-gold); }
 .fib-level.current-zone .fib-label { color: var(--accent-gold); }
+
+/* ---- Mobile / narrow screens ---- */
+/* The default layout is a fixed-height desktop dashboard (sidebar + chart in a
+   row). On phones that squeezes the chart to a sliver, so below 820px we stack
+   vertically: the list on top with its own scroll, the chart filling the rest. */
+@media (max-width: 820px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;       /* let the whole page scroll on mobile */
+  }
+  .workspace {
+    flex-direction: column;
+    overflow: visible;
+  }
+  .sidebar {
+    width: 100%;
+    max-height: 42vh;       /* list scrolls inside this cap... */
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .chart-area {
+    /* ...leaving the rest of the viewport for the chart. min-height guarantees
+       the chart container has real pixels to draw into. */
+    min-height: 58vh;
+  }
+  .price-chart-container {
+    min-height: 280px;
+  }
+  .chart-topbar {
+    flex-wrap: wrap;        /* title / range / predict wrap instead of clipping */
+    gap: 8px;
+  }
+  .detail-price { font-size: 16px; }
+  /* Marquee ticker is distracting and overflows on tiny screens. */
+  .ticker-bar { display: none; }
+}
