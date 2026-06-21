@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PoE2 Exchange — Currency Market Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="/lightweight-charts.standalone.production.js"></script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <span class="logo-mark">◈</span>
+    <span class="logo-text">POE2 EXCHANGE</span>
+    <span id="league-badge" class="league-badge">—</span>
+  </div>
+  <div class="topbar-right">
+    <span id="status-dot" class="status-dot" title="connection status"></span>
+    <span id="last-updated" class="muted-sm">connecting…</span>
+  </div>
+</header>
+
+<div class="ticker-bar">
+  <div class="ticker-track" id="ticker-track">
+    <span class="ticker-placeholder">Loading market data…</span>
+  </div>
+</div>
+
+<div class="workspace">
+
+  <!-- LEFT: currency list -->
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <select id="category-select" class="category-select"></select>
+      <input id="search-box" class="search-box" type="text" placeholder="Search…">
+      <div class="sort-row">
+        <button class="sort-btn active" data-sort="primary_value">Value</button>
+        <button class="sort-btn" data-sort="name">Name</button>
+        <button class="sort-btn" data-sort="delta_24h_pct">Predict ▲</button>
+      </div>
+    </div>
+    <div class="currency-list" id="currency-list"></div>
+  </aside>
+
+  <!-- RIGHT: chart + analysis -->
+  <main class="chart-area">
+
+    <div class="chart-topbar">
+      <div class="chart-title-block">
+        <img id="detail-icon" class="detail-icon" src="" alt="" style="display:none">
+        <span id="detail-name" class="detail-name">Select a currency</span>
+        <span id="detail-price" class="detail-price"></span>
+        <span id="detail-change" class="detail-change"></span>
+      </div>
+      <div class="range-controls" id="range-controls">
+        <button class="range-btn" data-hours="6">6H</button>
+        <button class="range-btn" data-hours="24">1D</button>
+        <button class="range-btn active" data-hours="168">1W</button>
+        <button class="range-btn" data-hours="720">1M</button>
+      </div>
+      <button class="predict-btn" id="predict-btn" style="display:none">⟳ PREDICT</button>
+    </div>
+
+    <div id="price-chart-container" class="price-chart-container">
+      <div class="chart-placeholder" id="chart-placeholder">
+        <span>Select a currency from the list to view its chart</span>
+      </div>
+    </div>
+
+    <div id="volume-chart-container" class="volume-chart-container"></div>
+
+    <!-- Prediction panel -->
+    <div class="prediction-panel" id="prediction-panel" style="display:none">
+      <div class="pred-header">
+        <span class="pred-title">◈ PRICE PREDICTION</span>
+        <span id="pred-confidence" class="pred-confidence"></span>
+        <button class="pred-close" id="pred-close">✕</button>
+      </div>
+      <div class="pred-body">
+        <div class="pred-method" id="pred-method"></div>
+        <div class="pred-targets" id="pred-targets"></div>
+      </div>
+    </div>
+
+    <!-- Analysis panel -->
+    <div class="analysis-panel" id="analysis-panel" style="display:none">
+      <div class="analysis-header">
+        <span class="analysis-title">◈ FIBONACCI ANALYSIS</span>
+        <span id="fib-signal" class="fib-signal"></span>
+      </div>
+      <div class="fib-levels" id="fib-levels"></div>
+    </div>
+
+  </main>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
